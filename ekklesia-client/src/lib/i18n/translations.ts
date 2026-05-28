@@ -39,6 +39,12 @@ export interface TranslationKeys {
     errorRetry: string
     empty: string
     retry: string
+    creating: string
+    saving: string
+    deleting: string
+    saveChanges: string
+    yesDelete: string
+    saveError: string
   }
   contributionTypes: {
     Tithe: string
@@ -206,19 +212,83 @@ export interface TranslationKeys {
   }
   churches: {
     title: string
-    addChurch: string
-    editChurch: string
-    deleteChurch: string
-    churchName: string
-    pastor: string
-    members: string
-    location: string
-    founded: string
-    activeChurches: string
-    inactiveChurches: string
-    noChurches: string
-    deleteConfirm: string
-    deleteWarning: string
+    titleMine: string
+    newChurch: string
+    searchFull: string
+    searchShort: string
+    statTotal: string
+    statMine: string
+    statActive: string
+    statPending: string
+    statInactive: string
+    statusActive: string
+    statusPending: string
+    statusInactive: string
+    pastorPrefix: string
+    noPastor: string
+    assigned: string
+    fieldName: string
+    fieldNamePh: string
+    fieldMinistry: string
+    fieldStatus: string
+    fieldCityPh: string
+    emailPh: string
+    fieldAddress: string
+    fieldAddressPh: string
+    createTitle: string
+    createSubtitle: string
+    createSubtitleMine: string
+    editTitle: string
+    createSubmit: string
+    deleteTitle: string
+    confirmDeletePrefix: string
+    deleteMsgSuffix: string
+    emptyNone: string
+    emptyNoResults: string
+    clearSearch: string
+    loadError: string
+    createError: string
+  }
+  pastors: {
+    title: string
+    searchPh: string
+    newPastor: string
+    statTotal: string
+    statWithChurch: string
+    statUnassigned: string
+    noChurch: string
+    fieldFirstNamePh: string
+    fieldLastNamePh: string
+    fieldChurchAssigned: string
+    createTitle: string
+    createSubtitle: string
+    createSubmit: string
+    editTitle: string
+    deleteTitle: string
+    confirmDeletePrefix: string
+    deleteMsgSuffix: string
+    emptyNoResults: string
+    loadError: string
+    createError: string
+  }
+  assistants: {
+    title: string
+    searchPh: string
+    newAssistant: string
+    statTotal: string
+    statWithEmail: string
+    fieldFirstNamePh: string
+    fieldLastNamePh: string
+    createTitle: string
+    createSubtitle: string
+    createSubmit: string
+    editTitle: string
+    deleteTitle: string
+    confirmDeletePrefix: string
+    deleteMsgSuffix: string
+    empty: string
+    loadError: string
+    createError: string
   }
   users: {
     title: string
@@ -478,6 +548,12 @@ const es: TranslationKeys = {
     errorRetry: "Algo salio mal. Intentalo de nuevo.",
     empty: "Sin datos",
     retry: "Reintentar",
+    creating: "Creando...",
+    saving: "Guardando...",
+    deleting: "Eliminando...",
+    saveChanges: "Guardar Cambios",
+    yesDelete: "Si, Eliminar",
+    saveError: "No se pudo guardar el cambio. Intentalo de nuevo.",
   },
   contributionTypes: {
     Tithe: "Diezmos",
@@ -645,19 +721,83 @@ const es: TranslationKeys = {
   },
   churches: {
     title: "Gestion de Iglesias",
-    addChurch: "Agregar Iglesia",
-    editChurch: "Editar Iglesia",
-    deleteChurch: "Eliminar Iglesia",
-    churchName: "Nombre de la Iglesia",
-    pastor: "Pastor",
-    members: "Miembros",
-    location: "Ubicacion",
-    founded: "Fundada",
-    activeChurches: "Iglesias Activas",
-    inactiveChurches: "Iglesias Inactivas",
-    noChurches: "No hay iglesias registradas",
-    deleteConfirm: "Confirmar eliminacion",
-    deleteWarning: "Esta accion eliminara permanentemente la iglesia y todos sus datos asociados.",
+    titleMine: "Mis Iglesias",
+    newChurch: "Nueva Iglesia",
+    searchFull: "Buscar iglesias por nombre, pastor o ciudad...",
+    searchShort: "Buscar iglesias...",
+    statTotal: "Total Iglesias",
+    statMine: "Mis Iglesias",
+    statActive: "Activas",
+    statPending: "Pendientes",
+    statInactive: "Inactivas",
+    statusActive: "Activa",
+    statusPending: "Pendiente",
+    statusInactive: "Inactiva",
+    pastorPrefix: "Pastor",
+    noPastor: "Sin asignar",
+    assigned: "asignados",
+    fieldName: "Nombre de la Iglesia",
+    fieldNamePh: "Ej: Iglesia Central",
+    fieldMinistry: "Ministerio",
+    fieldStatus: "Estado",
+    fieldCityPh: "Ej: Ciudad de Mexico",
+    emailPh: "iglesia@ejemplo.com",
+    fieldAddress: "Direccion",
+    fieldAddressPh: "Calle, numero, colonia",
+    createTitle: "Nueva Iglesia",
+    createSubtitle: "Registra una nueva iglesia en el sistema",
+    createSubtitleMine: "Registra una nueva sede en tu ministerio",
+    editTitle: "Editar Iglesia",
+    createSubmit: "Crear Iglesia",
+    deleteTitle: "Eliminar Iglesia",
+    confirmDeletePrefix: "Esta seguro de eliminar",
+    deleteMsgSuffix: "? Se perderan todos los datos asociados incluyendo servicios y reportes.",
+    emptyNone: "No hay iglesias registradas",
+    emptyNoResults: "No se encontraron iglesias",
+    clearSearch: "Limpiar busqueda",
+    loadError: "No se pudo cargar la lista de iglesias.",
+    createError: "No se pudo crear la iglesia.",
+  },
+  pastors: {
+    title: "Gestion de Pastores",
+    searchPh: "Buscar pastores...",
+    newPastor: "Nuevo Pastor",
+    statTotal: "Total Pastores",
+    statWithChurch: "Con Iglesia",
+    statUnassigned: "Sin Asignar",
+    noChurch: "Sin asignar",
+    fieldFirstNamePh: "Ej: Juan",
+    fieldLastNamePh: "Ej: Perez",
+    fieldChurchAssigned: "Iglesia Asignada",
+    createTitle: "Nuevo Pastor",
+    createSubtitle: "Registra un nuevo pastor en tu ministerio",
+    createSubmit: "Crear Pastor",
+    editTitle: "Editar Pastor",
+    deleteTitle: "Eliminar Pastor",
+    confirmDeletePrefix: "Esta seguro de eliminar al pastor",
+    deleteMsgSuffix: "? Se perdera el acceso a su cuenta y todos sus datos asociados.",
+    emptyNoResults: "No se encontraron pastores",
+    loadError: "No se pudo cargar la lista de pastores.",
+    createError: "No se pudo crear el pastor.",
+  },
+  assistants: {
+    title: "Mis Ayudantes",
+    searchPh: "Buscar ayudantes...",
+    newAssistant: "Nuevo Ayudante",
+    statTotal: "Total Ayudantes",
+    statWithEmail: "Con Correo",
+    fieldFirstNamePh: "Ej: Ana",
+    fieldLastNamePh: "Ej: Rodriguez",
+    createTitle: "Nuevo Ayudante",
+    createSubtitle: "Registra un nuevo ayudante en tu iglesia",
+    createSubmit: "Crear Ayudante",
+    editTitle: "Editar Ayudante",
+    deleteTitle: "Eliminar Ayudante",
+    confirmDeletePrefix: "Esta seguro de eliminar al ayudante",
+    deleteMsgSuffix: "? Se perdera el acceso a su cuenta.",
+    empty: "No hay ayudantes registrados",
+    loadError: "No se pudo cargar la lista de ayudantes.",
+    createError: "No se pudo crear el ayudante.",
   },
   users: {
     title: "Gestion de Usuarios",
@@ -941,6 +1081,12 @@ const en: TranslationKeys = {
     errorRetry: "Something went wrong. Try again.",
     empty: "No data",
     retry: "Retry",
+    creating: "Creating...",
+    saving: "Saving...",
+    deleting: "Deleting...",
+    saveChanges: "Save Changes",
+    yesDelete: "Yes, Delete",
+    saveError: "Could not save the change. Please try again.",
   },
   contributionTypes: {
     Tithe: "Tithes",
@@ -1108,19 +1254,83 @@ const en: TranslationKeys = {
   },
   churches: {
     title: "Church Management",
-    addChurch: "Add Church",
-    editChurch: "Edit Church",
-    deleteChurch: "Delete Church",
-    churchName: "Church Name",
-    pastor: "Pastor",
-    members: "Members",
-    location: "Location",
-    founded: "Founded",
-    activeChurches: "Active Churches",
-    inactiveChurches: "Inactive Churches",
-    noChurches: "No churches registered",
-    deleteConfirm: "Confirm deletion",
-    deleteWarning: "This action will permanently delete the church and all its associated data.",
+    titleMine: "My Churches",
+    newChurch: "New Church",
+    searchFull: "Search churches by name, pastor or city...",
+    searchShort: "Search churches...",
+    statTotal: "Total Churches",
+    statMine: "My Churches",
+    statActive: "Active",
+    statPending: "Pending",
+    statInactive: "Inactive",
+    statusActive: "Active",
+    statusPending: "Pending",
+    statusInactive: "Inactive",
+    pastorPrefix: "Pastor",
+    noPastor: "Unassigned",
+    assigned: "assigned",
+    fieldName: "Church Name",
+    fieldNamePh: "e.g. Central Church",
+    fieldMinistry: "Ministry",
+    fieldStatus: "Status",
+    fieldCityPh: "e.g. Mexico City",
+    emailPh: "church@example.com",
+    fieldAddress: "Address",
+    fieldAddressPh: "Street, number, area",
+    createTitle: "New Church",
+    createSubtitle: "Register a new church in the system",
+    createSubtitleMine: "Register a new venue in your ministry",
+    editTitle: "Edit Church",
+    createSubmit: "Create Church",
+    deleteTitle: "Delete Church",
+    confirmDeletePrefix: "Are you sure you want to delete",
+    deleteMsgSuffix: "? All associated data including services and reports will be lost.",
+    emptyNone: "No churches registered",
+    emptyNoResults: "No churches found",
+    clearSearch: "Clear search",
+    loadError: "Could not load the church list.",
+    createError: "Could not create the church.",
+  },
+  pastors: {
+    title: "Pastor Management",
+    searchPh: "Search pastors...",
+    newPastor: "New Pastor",
+    statTotal: "Total Pastors",
+    statWithChurch: "With Church",
+    statUnassigned: "Unassigned",
+    noChurch: "Unassigned",
+    fieldFirstNamePh: "e.g. John",
+    fieldLastNamePh: "e.g. Smith",
+    fieldChurchAssigned: "Assigned Church",
+    createTitle: "New Pastor",
+    createSubtitle: "Register a new pastor in your ministry",
+    createSubmit: "Create Pastor",
+    editTitle: "Edit Pastor",
+    deleteTitle: "Delete Pastor",
+    confirmDeletePrefix: "Are you sure you want to delete the pastor",
+    deleteMsgSuffix: "? They will lose access to their account and all associated data.",
+    emptyNoResults: "No pastors found",
+    loadError: "Could not load the pastor list.",
+    createError: "Could not create the pastor.",
+  },
+  assistants: {
+    title: "My Assistants",
+    searchPh: "Search assistants...",
+    newAssistant: "New Assistant",
+    statTotal: "Total Assistants",
+    statWithEmail: "With Email",
+    fieldFirstNamePh: "e.g. Ana",
+    fieldLastNamePh: "e.g. Rodriguez",
+    createTitle: "New Assistant",
+    createSubtitle: "Register a new assistant in your church",
+    createSubmit: "Create Assistant",
+    editTitle: "Edit Assistant",
+    deleteTitle: "Delete Assistant",
+    confirmDeletePrefix: "Are you sure you want to delete the assistant",
+    deleteMsgSuffix: "? They will lose access to their account.",
+    empty: "No assistants registered",
+    loadError: "Could not load the assistant list.",
+    createError: "Could not create the assistant.",
   },
   users: {
     title: "User Management",
