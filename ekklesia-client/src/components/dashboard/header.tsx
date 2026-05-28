@@ -3,10 +3,12 @@
 import { motion } from "framer-motion"
 import { Menu, User, ChevronDown } from "lucide-react"
 import { useState } from "react"
+import { useNavigate } from "@tanstack/react-router"
 import { LanguageSwitcher } from "./language-switcher"
 import { NotificationsBell } from "@/components/dashboard/notifications-bell"
 import { useI18n, useRoleLabel } from "@/lib/i18n"
 import { useAuth } from '@/lib/auth/context'
+import { rolePath } from '@/lib/auth/store'
 
 interface HeaderProps {
   title: string
@@ -20,12 +22,18 @@ export function Header({ title, userName: userNameProp, userRole: userRoleProp, 
   const { user, logout } = useAuth()
   const { t } = useI18n()
   const roleLabel = useRoleLabel()
+  const navigate = useNavigate()
 
   const userName = userNameProp ?? user?.full_name ?? ''
   const userRole = userRoleProp ?? (user ? (roleLabel(user.role) || user.role) : '')
 
   const handleLogout = async () => {
     await logout()
+  }
+
+  const goToSettings = () => {
+    setShowProfile(false)
+    if (user) navigate({ to: `${rolePath(user.role)}/settings` })
   }
 
   return (
@@ -88,10 +96,16 @@ export function Header({ title, userName: userNameProp, userRole: userRoleProp, 
               className="absolute right-0 top-full mt-2 w-48 bg-[#0f2035] border border-white/10 rounded-xl shadow-2xl overflow-hidden"
             >
               <div className="p-2">
-                <button className="w-full px-3 py-2 text-left text-sm text-white hover:bg-white/5 rounded-lg transition-colors">
+                <button
+                  onClick={goToSettings}
+                  className="w-full px-3 py-2 text-left text-sm text-white hover:bg-white/5 rounded-lg transition-colors"
+                >
                   {t("profile.myProfile")}
                 </button>
-                <button className="w-full px-3 py-2 text-left text-sm text-white hover:bg-white/5 rounded-lg transition-colors">
+                <button
+                  onClick={goToSettings}
+                  className="w-full px-3 py-2 text-left text-sm text-white hover:bg-white/5 rounded-lg transition-colors"
+                >
                   {t("header.settings")}
                 </button>
                 <button 
