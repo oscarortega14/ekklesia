@@ -18,6 +18,8 @@ class ChurchPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.superadmin?
+    # Churches are tenant-scoped, so a lead pastor can only ever reach
+    # churches within their own ministry here.
+    user.superadmin? || user.lead_pastor?
   end
 end

@@ -132,4 +132,128 @@ RSpec.describe 'Api::V1::Users', type: :request do
       expect(first.keys).to include("locale")
     end
   end
+
+  describe "PATCH /api/v1/users/:id (management)" do
+    let(:ministry)       { create(:ministry) }
+    let(:other_ministry) { create(:ministry) }
+    let(:church)         { create(:church, ministry: ministry) }
+    let(:other_church)   { create(:church, ministry: ministry) }
+
+    context "as lead_pastor" do
+      let(:lead) { create(:user, :lead_pastor, ministry: ministry) }
+
+      it "updates a pastor in their own ministry" do
+        pastor = create(:user, :pastor, ministry: ministry, church: church)
+        patch "/api/v1/users/#{pastor.id}",
+              headers: auth_headers_for(lead),
+              params:  { user: { first_name: "Renamed" } }
+        expect(response).to have_http_status(:ok)
+        expect(pastor.reload.first_name).to eq("Renamed")
+      end
+
+      it "cannot update a user in another ministry" do
+        other = create(:user, :pastor, ministry: other_ministry, church: create(:church, ministry: other_ministry))
+        patch "/api/v1/users/#{other.id}",
+              headers: auth_headers_for(lead),
+              params:  { user: { first_name: "Hacked" } }
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context "as pastor" do
+      let(:pastor) { create(:user, :pastor, ministry: ministry, church: church) }
+
+      it "updates an assistant in their own church" do
+        assistant = create(:user, :assistant, ministry: ministry, church: church)
+        patch "/api/v1/users/#{assistant.id}",
+              headers: auth_headers_for(pastor),
+              params:  { user: { first_name: "Renamed" } }
+        expect(response).to have_http_status(:ok)
+        expect(assistant.reload.first_name).to eq("Renamed")
+      end
+
+      it "cannot update an assistant in a different church" do
+        assistant = create(:user, :assistant, ministry: ministry, church: other_church)
+        patch "/api/v1/users/#{assistant.id}",
+              headers: auth_headers_for(pastor),
+              params:  { user: { first_name: "Hacked" } }
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it "cannot update another pastor" do
+        peer = create(:user, :pastor, ministry: ministry, church: church)
+        patch "/api/v1/users/#{peer.id}",
+              headers: auth_headers_for(pastor),
+              params:  { user: { first_name: "Hacked" } }
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
+
+  describe "DELETE /api/v1/users/:id" do
+    let(:ministry)       { create(:ministry) }
+    let(:other_ministry) { create(:ministry) }
+    let(:church)         { create(:church, ministry: ministry) }
+    let(:other_church)   { create(:church, ministry: ministry) }
+
+    context "as lead_pastor" do
+      let!(:lead) { create(:user, :lead_pastor, ministry: ministry) }
+
+      it "deletes a pastor in their own ministry" do
+        pastor = create(:user, :pastor, ministry: ministry, church: church)
+        expect {
+          delete "/api/v1/users/#{pastor.id}", headers: auth_headers_for(lead)
+        }.to change(User, :count).by(-1)
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "cannot delete a user in another ministry" do
+        other = create(:user, :pastor, ministry: other_ministry, church: create(:church, ministry: other_ministry))
+        expect {
+          delete "/api/v1/users/#{other.id}", headers: auth_headers_for(lead)
+        }.not_to change(User, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context "as pastor" do
+      let!(:pastor) { create(:user, :pastor, ministry: ministry, church: church) }
+
+      it "deletes an assistant in their own church" do
+        assistant = create(:user, :assistant, ministry: ministry, church: church)
+        expect {
+          delete "/api/v1/users/#{assistant.id}", headers: auth_headers_for(pastor)
+        }.to change(User, :count).by(-1)
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "cannot delete an assistant in a different church" do
+        assistant = create(:user, :assistant, ministry: ministry, church: other_church)
+        expect {
+          delete "/api/v1/users/#{assistant.id}", headers: auth_headers_for(pastor)
+        }.not_to change(User, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it "cannot delete another pastor" do
+        peer = create(:user, :pastor, ministry: ministry, church: church)
+        expect {
+          delete "/api/v1/users/#{peer.id}", headers: auth_headers_for(pastor)
+        }.not_to change(User, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context "as assistant" do
+      let!(:pastor)    { create(:user, :pastor, ministry: ministry, church: church) }
+      let!(:assistant) { create(:user, :assistant, ministry: ministry, church: church) }
+
+      it "cannot delete anyone" do
+        expect {
+          delete "/api/v1/users/#{pastor.id}", headers: auth_headers_for(assistant)
+        }.not_to change(User, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
 end
