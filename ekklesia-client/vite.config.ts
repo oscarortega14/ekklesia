@@ -6,7 +6,7 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [
-    TanStackRouterVite({ routesDirectory: './src/routes' }),
+    TanStackRouterVite({ routesDirectory: './src/routes', routeFileIgnorePattern: '\\.(test|spec)\\.' }),
     react(),
   ],
   resolve: {
