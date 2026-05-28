@@ -8,8 +8,9 @@ import { ConfirmModal } from '@/components/dashboard/confirm-modal'
 import { FormModal } from '@/components/dashboard/form-modal'
 import { FormInput, FormSelect, FormFieldGroup } from '@/components/dashboard/form-input'
 import { Button } from '@/components/ui/button'
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
-import { useI18n } from '@/lib/i18n'
+import { useAuthStore } from '@/lib/auth/store'
+import { useI18n, useRoleLabel } from '@/lib/i18n'
+import { DetailModal } from '@/components/dashboard/detail-modal'
 import {
   Users,
   Plus,
@@ -71,6 +72,7 @@ const emptyForm: FormData = {
 
 function SuperAdminUsuarios() {
   const { t } = useI18n()
+  const roleLabel = useRoleLabel()
   const { user } = useAuthStore()
   const qc = useQueryClient()
   const [searchQuery, setSearchQuery] = useState('')
@@ -79,6 +81,7 @@ function SuperAdminUsuarios() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<UserRow | null>(null)
+  const [viewUser, setViewUser] = useState<UserRow | null>(null)
   const [activeMenu, setActiveMenu] = useState<number | null>(null)
   const [formData, setFormData] = useState<FormData>(emptyForm)
 
@@ -133,9 +136,9 @@ function SuperAdminUsuarios() {
   const churchOptions   = (churchesQ.data   ?? []).map((c) => ({ value: String(c.id), label: c.name }))
   const ministryOptions = (ministriesQ.data ?? []).map((m) => ({ value: String(m.id), label: m.name }))
   const roleOptions: Array<{ value: UserRole; label: string }> = [
-    { value: 'lead_pastor', label: ROLE_LABELS.lead_pastor },
-    { value: 'pastor',      label: ROLE_LABELS.pastor },
-    { value: 'assistant',   label: ROLE_LABELS.assistant }
+    { value: 'lead_pastor', label: roleLabel('lead_pastor') },
+    { value: 'pastor',      label: roleLabel('pastor') },
+    { value: 'assistant',   label: roleLabel('assistant') }
   ]
 
   const openCreate = () => { setFormData(emptyForm); setIsCreateModalOpen(true) }
@@ -190,7 +193,6 @@ function SuperAdminUsuarios() {
         <Header
           title={t('users.title')}
           userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
 
         <main className="p-6 bg-white">
@@ -232,7 +234,7 @@ function SuperAdminUsuarios() {
                       roleFilter === role ? 'bg-blue-100 text-blue-700' : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
-                    {role === 'all' ? t('users.filterAll') : ROLE_LABELS[role]}
+                    {role === 'all' ? t('users.filterAll') : roleLabel(role)}
                   </button>
                 ))}
               </div>
@@ -275,7 +277,7 @@ function SuperAdminUsuarios() {
                         <td className="px-6 py-4">
                           <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${roleBadgeColors[u.role]}`}>
                             {getRoleIcon(u.role)}
-                            {ROLE_LABELS[u.role]}
+                            {roleLabel(u.role)}
                           </span>
                         </td>
                         <td className="px-6 py-4">
@@ -302,7 +304,7 @@ function SuperAdminUsuarios() {
                                   className="absolute right-0 top-full mt-1 w-40 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-20"
                                 >
                                   <button
-                                    onClick={() => { console.log('View', u); setActiveMenu(null) }}
+                                    onClick={() => { setViewUser(u); setActiveMenu(null) }}
                                     className="w-full px-4 py-2.5 flex items-center gap-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
                                   >
                                     <Eye className="w-4 h-4" />
@@ -403,6 +405,19 @@ function SuperAdminUsuarios() {
         confirmText={deleteM.isPending ? t('common.deleting') : t('common.yesDelete')}
         cancelText={t('common.cancel')}
         type="danger"
+      />
+
+      <DetailModal
+        isOpen={viewUser !== null}
+        onClose={() => setViewUser(null)}
+        title={viewUser?.full_name ?? ''}
+        subtitle={viewUser ? roleLabel(viewUser.role) : undefined}
+        rows={viewUser ? [
+          { label: t('common.email'),         value: viewUser.email ?? '—' },
+          { label: t('users.colRole'),         value: roleLabel(viewUser.role) },
+          { label: t('users.fieldMinistry'),   value: viewUser.ministry_name ?? '—' },
+          { label: t('users.fieldChurch'),     value: viewUser.church_name ?? '—' }
+        ] : []}
       />
     </div>
   )

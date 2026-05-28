@@ -9,8 +9,9 @@ import { ConfirmModal } from '@/components/dashboard/confirm-modal'
 import { FormModal } from '@/components/dashboard/form-modal'
 import { FormInput, FormSelect, FormFieldGroup } from '@/components/dashboard/form-input'
 import { Button } from '@/components/ui/button'
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useAuthStore } from '@/lib/auth/store'
 import { useI18n } from '@/lib/i18n'
+import { DetailModal } from '@/components/dashboard/detail-modal'
 import {
   listChurches,
   createChurch,
@@ -64,6 +65,7 @@ function SuperAdminIglesias() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [selectedChurch, setSelectedChurch] = useState<ChurchRow | null>(null)
+  const [viewChurch, setViewChurch] = useState<ChurchRow | null>(null)
   const [formData, setFormData] = useState<FormState>(emptyForm)
 
   const statusOptions: Array<{ value: ChurchStatus; label: string }> = [
@@ -168,7 +170,6 @@ function SuperAdminIglesias() {
         <Header
           title={t('churches.title')}
           userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
 
         <main className="p-6 bg-white">
@@ -287,7 +288,7 @@ function SuperAdminIglesias() {
                             : 'from-cyan-600/40 to-cyan-900/60'
                       }
                       delay={index * 0.05}
-                      onView={() => console.log('View', church)}
+                      onView={() => setViewChurch(church)}
                       onEdit={() => openEdit(church)}
                       onDelete={() => openDelete(church)}
                     />
@@ -557,6 +558,22 @@ function SuperAdminIglesias() {
         confirmText={deleteM.isPending ? t('common.deleting') : t('common.yesDelete')}
         cancelText={t('common.cancel')}
         type="danger"
+      />
+
+      <DetailModal
+        isOpen={viewChurch !== null}
+        onClose={() => setViewChurch(null)}
+        title={viewChurch?.name ?? ''}
+        subtitle={viewChurch ? statusLabel(viewChurch.status) : undefined}
+        rows={viewChurch ? [
+          { label: t('churches.fieldStatus'),  value: statusLabel(viewChurch.status) },
+          { label: t('auth.city'),             value: viewChurch.city ?? '—' },
+          { label: t('churches.pastorPrefix'), value: viewChurch.lead_pastor_name ?? t('churches.noPastor') },
+          { label: t('churches.assigned'),     value: viewChurch.users_count },
+          { label: t('common.email'),          value: viewChurch.email ?? '—' },
+          { label: t('common.phone'),          value: viewChurch.phone ?? '—' },
+          { label: t('churches.fieldAddress'), value: viewChurch.address ?? '—' }
+        ] : []}
       />
     </div>
   )

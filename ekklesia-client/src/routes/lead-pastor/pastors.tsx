@@ -8,8 +8,8 @@ import { ConfirmModal } from "@/components/dashboard/confirm-modal"
 import { FormModal } from "@/components/dashboard/form-modal"
 import { FormInput, FormSelect, FormFieldGroup } from "@/components/dashboard/form-input"
 import { Button } from "@/components/ui/button"
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
-import { useI18n } from '@/lib/i18n'
+import { useAuthStore } from '@/lib/auth/store'
+import { useI18n, useRoleLabel } from '@/lib/i18n'
 import {
   listUsers,
   createUser,
@@ -49,6 +49,7 @@ function getInitials(name: string) {
 
 function PastorPrincipalPastores() {
   const { t } = useI18n()
+  const roleLabel = useRoleLabel()
   const { user } = useAuthStore()
   const qc = useQueryClient()
   const [searchQuery, setSearchQuery] = useState("")
@@ -151,7 +152,6 @@ function PastorPrincipalPastores() {
         <Header
           title={t('pastors.title')}
           userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
 
         <main className="p-6">
@@ -270,7 +270,7 @@ function PastorPrincipalPastores() {
                   <div className="pt-12 pb-5 px-5">
                     <div className="text-center mb-4">
                       <h3 className="text-lg font-semibold text-white">{pastor.full_name}</h3>
-                      <p className="text-sm text-blue-300/60">{ROLE_LABELS[pastor.role]}</p>
+                      <p className="text-sm text-blue-300/60">{roleLabel(pastor.role)}</p>
                     </div>
 
                     <div className="space-y-2">

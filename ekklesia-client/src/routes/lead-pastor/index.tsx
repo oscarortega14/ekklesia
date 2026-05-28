@@ -8,7 +8,7 @@ import { ChartCard } from "@/components/dashboard/chart-card"
 import { DataTable } from "@/components/dashboard/data-table"
 import { ErrorCard } from "@/components/dashboard/error-card"
 import { useI18n } from "@/lib/i18n"
-import { useAuthStore, ROLE_LABELS } from "@/lib/auth/store"
+import { useAuthStore } from "@/lib/auth/store"
 import {
   getLeadPastorStats,
   getAttendanceTimeline,
@@ -55,9 +55,7 @@ function LeadPastorDashboard() {
       <div className="lg:ml-64 transition-all duration-300">
         <Header
           title={t("dashboards.leadPastor.title")}
-          userName={user?.full_name ?? ""}
-          userRole={ROLE_LABELS[user?.role ?? ""] ?? ""}
-        />
+          userName={user?.full_name ?? ""}        />
 
         <main className="p-6 bg-white space-y-8">
           <p className="text-sm text-slate-500 -mt-3">

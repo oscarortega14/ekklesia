@@ -9,7 +9,7 @@ import { ConfirmModal } from "@/components/dashboard/confirm-modal"
 import { FormModal } from "@/components/dashboard/form-modal"
 import { FormInput, FormSelect, FormFieldGroup } from "@/components/dashboard/form-input"
 import { Button } from "@/components/ui/button"
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useAuthStore } from '@/lib/auth/store'
 import { useI18n } from '@/lib/i18n'
 import {
   listChurches,
@@ -149,9 +149,7 @@ function PastorPrincipalIglesias() {
       <div className="lg:ml-64 transition-all duration-300">
         <Header
           title={t('churches.titleMine')}
-          userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
-        />
+          userName={user?.full_name ?? ''}        />
 
         <main className="p-6">
           {/* Stats Overview */}

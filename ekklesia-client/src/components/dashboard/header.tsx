@@ -5,7 +5,7 @@ import { Menu, User, ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { LanguageSwitcher } from "./language-switcher"
 import { NotificationsBell } from "@/components/dashboard/notifications-bell"
-import { useI18n } from "@/lib/i18n"
+import { useI18n, useRoleLabel } from "@/lib/i18n"
 import { useAuth } from '@/lib/auth/context'
 
 interface HeaderProps {
@@ -19,16 +19,10 @@ export function Header({ title, userName: userNameProp, userRole: userRoleProp, 
   const [showProfile, setShowProfile] = useState(false)
   const { user, logout } = useAuth()
   const { t } = useI18n()
-
-  const ROLE_LABELS: Record<string, string> = {
-    superadmin:  'Super Admin',
-    lead_pastor: 'Pastor Principal',
-    pastor:      'Pastor',
-    assistant:   'Asistente',
-  }
+  const roleLabel = useRoleLabel()
 
   const userName = userNameProp ?? user?.full_name ?? ''
-  const userRole = userRoleProp ?? (user ? (ROLE_LABELS[user.role] ?? user.role) : '')
+  const userRole = userRoleProp ?? (user ? (roleLabel(user.role) || user.role) : '')
 
   const handleLogout = async () => {
     await logout()

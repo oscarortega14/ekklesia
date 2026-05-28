@@ -11,7 +11,7 @@ import { ConfirmModal } from '@/components/dashboard/confirm-modal'
 import { UpcomingServicesList } from '@/components/dashboard/upcoming-services-list'
 import { ScheduleServiceForm } from '@/components/dashboard/schedule-service-form'
 import { useI18n } from '@/lib/i18n'
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useAuthStore } from '@/lib/auth/store'
 import {
   getServicesOverview,
   approveServiceRequest,
@@ -67,9 +67,7 @@ export function LeadPastorServicesPage() {
       <div className="lg:ml-64 transition-all duration-300">
         <Header
           title={t('services.title')}
-          userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
-        />
+          userName={user?.full_name ?? ''}        />
         <main className="p-6 bg-white space-y-8">
           <p className="text-sm text-slate-500 -mt-3">{subtitle}</p>
 

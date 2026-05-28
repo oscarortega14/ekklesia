@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Sidebar } from '@/components/dashboard/sidebar'
 import { Header } from '@/components/dashboard/header'
@@ -7,13 +7,14 @@ import { DataTable } from '@/components/dashboard/data-table'
 import { ChartCard } from '@/components/dashboard/chart-card'
 import { Church, Users, Calendar, Wallet } from 'lucide-react'
 import { useI18n } from '@/lib/i18n'
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useAuthStore } from '@/lib/auth/store'
 import { getSuperadminStats, getAttendanceTimeline, getContributionsBreakdown } from '@/lib/api/stats'
 import { listChurches } from '@/lib/api/churches'
 
 function SuperAdminDashboard() {
   const { t } = useI18n()
   const { user } = useAuthStore()
+  const navigate = useNavigate()
 
   const statsQ      = useQuery({ queryKey: ['stats'], queryFn: getSuperadminStats })
   const timelineQ   = useQuery({ queryKey: ['stats', 'attendance_timeline'], queryFn: getAttendanceTimeline })
@@ -88,7 +89,6 @@ function SuperAdminDashboard() {
         <Header
           title={t('superadminDashboard.title')}
           userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
 
         <main className="p-6 bg-white">
@@ -136,7 +136,7 @@ function SuperAdminDashboard() {
             title={t('superadminDashboard.registeredChurches')}
             columns={columns}
             data={churchesRows}
-            onView={(row) => console.log('View', row)}
+            onView={() => navigate({ to: '/superadmin/churches' })}
           />
         </main>
       </div>

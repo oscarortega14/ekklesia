@@ -56,3 +56,22 @@ export function useI18n() {
   }
   return context
 }
+
+const ROLE_LABEL_KEYS: Record<string, string> = {
+  superadmin:  "roles.superadmin",
+  lead_pastor: "roles.leadPastor",
+  pastor:      "roles.pastor",
+  assistant:   "roles.assistant",
+}
+
+/**
+ * Returns a translator for role labels, e.g. roleLabel('lead_pastor').
+ * Falls back to an empty string for unknown/empty roles.
+ */
+export function useRoleLabel() {
+  const { t } = useI18n()
+  return (role?: string | null): string => {
+    const key = role ? ROLE_LABEL_KEYS[role] : undefined
+    return key ? t(key) : ""
+  }
+}

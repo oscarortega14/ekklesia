@@ -73,13 +73,6 @@ export function rolePath(role: string): string {
   return map[role] ?? '/'
 }
 
-export const ROLE_LABELS: Record<string, string> = {
-  superadmin:  'Super Administrador',
-  lead_pastor: 'Pastor Principal',
-  pastor:      'Pastor',
-  assistant:   'Ayudante',
-}
-
 export const useAuthStore = create<AuthStoreState>((set, get) => ({
   user: null,
   accessToken: null,

@@ -8,8 +8,8 @@ import { ConfirmModal } from "@/components/dashboard/confirm-modal"
 import { FormModal } from "@/components/dashboard/form-modal"
 import { FormInput, FormFieldGroup } from "@/components/dashboard/form-input"
 import { Button } from "@/components/ui/button"
-import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
-import { useI18n } from '@/lib/i18n'
+import { useAuthStore } from '@/lib/auth/store'
+import { useI18n, useRoleLabel } from '@/lib/i18n'
 import {
   listUsers,
   createUser,
@@ -48,6 +48,7 @@ function getInitials(name: string) {
 
 function PastorAyudantes() {
   const { t } = useI18n()
+  const roleLabel = useRoleLabel()
   const { user } = useAuthStore()
   const qc = useQueryClient()
   const [searchQuery, setSearchQuery] = useState("")
@@ -142,7 +143,6 @@ function PastorAyudantes() {
         <Header
           title={t('assistants.title')}
           userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
 
         <main className="p-6">
@@ -281,7 +281,7 @@ function PastorAyudantes() {
                           {helper.church_name ?? '—'}
                         </span>
                         <span className="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">
-                          {ROLE_LABELS[helper.role]}
+                          {roleLabel(helper.role)}
                         </span>
                       </div>
                     </div>

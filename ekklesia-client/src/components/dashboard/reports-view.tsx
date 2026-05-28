@@ -5,7 +5,7 @@ import { Sidebar } from '@/components/dashboard/sidebar'
 import { Header } from '@/components/dashboard/header'
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/lib/i18n'
-import { useAuthStore, ROLE_LABELS, type AuthUser } from '@/lib/auth/store'
+import { useAuthStore, type AuthUser } from '@/lib/auth/store'
 import {
   getAttendanceReport,
   getContributionsReport,
@@ -96,9 +96,7 @@ export function ReportsView({ role }: ReportsViewProps) {
       <div className="lg:ml-64 transition-all duration-300">
         <Header
           title={t('reports.title')}
-          userName={user?.full_name ?? ''}
-          userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
-        />
+          userName={user?.full_name ?? ''}        />
 
         <main className="p-6 bg-white">
           {/* Tabs */}
