@@ -245,6 +245,8 @@ export interface TranslationKeys {
     deleteMsgSuffix: string
     emptyNone: string
     emptyNoResults: string
+    emptySubtitleNone: string
+    emptySubtitleNoResults: string
     clearSearch: string
     loadError: string
     createError: string
@@ -292,18 +294,56 @@ export interface TranslationKeys {
   }
   users: {
     title: string
-    addUser: string
-    editUser: string
-    deleteUser: string
-    userName: string
-    userEmail: string
-    userRole: string
-    userStatus: string
-    active: string
-    inactive: string
-    lastLogin: string
-    deleteConfirm: string
-    deleteWarning: string
+    statTotal: string
+    searchPh: string
+    filterAll: string
+    newUser: string
+    colUser: string
+    colRole: string
+    colChurch: string
+    viewProfile: string
+    loadError: string
+    createTitle: string
+    createSubtitle: string
+    createSubmit: string
+    fieldFirstNamePh: string
+    fieldLastNamePh: string
+    passwordPh: string
+    fieldRole: string
+    fieldMinistry: string
+    fieldChurch: string
+    createError: string
+    editTitle: string
+    deleteTitle: string
+    confirmDeletePrefix: string
+    deleteMsgSuffix: string
+  }
+  ministries: {
+    title: string
+    statTotal: string
+    searchPh: string
+    newMinistry: string
+    loadError: string
+    colCountry: string
+    colCity: string
+    colSlug: string
+    emptyNone: string
+    createTitle: string
+    createSubtitle: string
+    createSubmit: string
+    sectionMinistry: string
+    sectionLeadPastor: string
+    fieldName: string
+    fieldNamePh: string
+    fieldCountryPh: string
+    fieldCityPh: string
+    pastorFirstNamePh: string
+    pastorLastNamePh: string
+    emailPh: string
+    passwordPh: string
+    deleteTitle: string
+    confirmDeletePrefix: string
+    deleteMsgSuffix: string
   }
   reports: {
     title: string
@@ -754,6 +794,8 @@ const es: TranslationKeys = {
     deleteMsgSuffix: "? Se perderan todos los datos asociados incluyendo servicios y reportes.",
     emptyNone: "No hay iglesias registradas",
     emptyNoResults: "No se encontraron iglesias",
+    emptySubtitleNone: "Crea la primera iglesia con el boton de arriba.",
+    emptySubtitleNoResults: "Prueba con otros terminos de busqueda.",
     clearSearch: "Limpiar busqueda",
     loadError: "No se pudo cargar la lista de iglesias.",
     createError: "No se pudo crear la iglesia.",
@@ -801,18 +843,56 @@ const es: TranslationKeys = {
   },
   users: {
     title: "Gestion de Usuarios",
-    addUser: "Agregar Usuario",
-    editUser: "Editar Usuario",
-    deleteUser: "Eliminar Usuario",
-    userName: "Nombre del Usuario",
-    userEmail: "Correo del Usuario",
-    userRole: "Rol del Usuario",
-    userStatus: "Estado del Usuario",
-    active: "Activo",
-    inactive: "Inactivo",
-    lastLogin: "Ultimo Acceso",
-    deleteConfirm: "Confirmar eliminacion",
-    deleteWarning: "Esta accion eliminara permanentemente el usuario y revocara todos sus permisos.",
+    statTotal: "Total Usuarios",
+    searchPh: "Buscar usuarios...",
+    filterAll: "Todos",
+    newUser: "Nuevo Usuario",
+    colUser: "Usuario",
+    colRole: "Rol",
+    colChurch: "Iglesia",
+    viewProfile: "Ver perfil",
+    loadError: "Error al cargar usuarios.",
+    createTitle: "Nuevo Usuario",
+    createSubtitle: "Crea un nuevo usuario en el sistema",
+    createSubmit: "Crear Usuario",
+    fieldFirstNamePh: "Juan",
+    fieldLastNamePh: "Perez",
+    passwordPh: "Minimo 8 caracteres",
+    fieldRole: "Rol",
+    fieldMinistry: "Ministerio",
+    fieldChurch: "Iglesia",
+    createError: "Error al crear usuario.",
+    editTitle: "Editar Usuario",
+    deleteTitle: "Eliminar Usuario",
+    confirmDeletePrefix: "Esta seguro de que desea eliminar al usuario",
+    deleteMsgSuffix: "? Esta accion no se puede deshacer.",
+  },
+  ministries: {
+    title: "Gestion de Ministerios",
+    statTotal: "Total Ministerios",
+    searchPh: "Buscar ministerios por nombre, pais o ciudad...",
+    newMinistry: "Nuevo Ministerio",
+    loadError: "No se pudo cargar la lista de ministerios.",
+    colCountry: "Pais",
+    colCity: "Ciudad",
+    colSlug: "Slug",
+    emptyNone: "Aun no hay ministerios. Crea el primero con el boton de arriba.",
+    createTitle: "Nuevo Ministerio",
+    createSubtitle: "Crea el ministerio y asigna su pastor principal en un solo paso.",
+    createSubmit: "Crear Ministerio",
+    sectionMinistry: "Ministerio",
+    sectionLeadPastor: "Pastor Principal",
+    fieldName: "Nombre del Ministerio",
+    fieldNamePh: "Ej: Ministerio Casa de Oracion",
+    fieldCountryPh: "Ej: Mexico",
+    fieldCityPh: "Ej: Ciudad de Mexico",
+    pastorFirstNamePh: "Pedro",
+    pastorLastNamePh: "Lider",
+    emailPh: "pastor@ejemplo.com",
+    passwordPh: "Minimo 8 caracteres",
+    deleteTitle: "Eliminar Ministerio",
+    confirmDeletePrefix: "Esta seguro de que desea eliminar",
+    deleteMsgSuffix: "? Esta accion eliminara TAMBIEN sus iglesias, servicios, usuarios y reportes asociados. No se puede deshacer.",
   },
   reports: {
     title:                    "Reportes",
@@ -1287,6 +1367,8 @@ const en: TranslationKeys = {
     deleteMsgSuffix: "? All associated data including services and reports will be lost.",
     emptyNone: "No churches registered",
     emptyNoResults: "No churches found",
+    emptySubtitleNone: "Create the first church with the button above.",
+    emptySubtitleNoResults: "Try different search terms.",
     clearSearch: "Clear search",
     loadError: "Could not load the church list.",
     createError: "Could not create the church.",
@@ -1334,18 +1416,56 @@ const en: TranslationKeys = {
   },
   users: {
     title: "User Management",
-    addUser: "Add User",
-    editUser: "Edit User",
-    deleteUser: "Delete User",
-    userName: "User Name",
-    userEmail: "User Email",
-    userRole: "User Role",
-    userStatus: "User Status",
-    active: "Active",
-    inactive: "Inactive",
-    lastLogin: "Last Login",
-    deleteConfirm: "Confirm deletion",
-    deleteWarning: "This action will permanently delete the user and revoke all their permissions.",
+    statTotal: "Total Users",
+    searchPh: "Search users...",
+    filterAll: "All",
+    newUser: "New User",
+    colUser: "User",
+    colRole: "Role",
+    colChurch: "Church",
+    viewProfile: "View profile",
+    loadError: "Could not load users.",
+    createTitle: "New User",
+    createSubtitle: "Create a new user in the system",
+    createSubmit: "Create User",
+    fieldFirstNamePh: "John",
+    fieldLastNamePh: "Smith",
+    passwordPh: "At least 8 characters",
+    fieldRole: "Role",
+    fieldMinistry: "Ministry",
+    fieldChurch: "Church",
+    createError: "Could not create the user.",
+    editTitle: "Edit User",
+    deleteTitle: "Delete User",
+    confirmDeletePrefix: "Are you sure you want to delete the user",
+    deleteMsgSuffix: "? This action cannot be undone.",
+  },
+  ministries: {
+    title: "Ministry Management",
+    statTotal: "Total Ministries",
+    searchPh: "Search ministries by name, country or city...",
+    newMinistry: "New Ministry",
+    loadError: "Could not load the ministry list.",
+    colCountry: "Country",
+    colCity: "City",
+    colSlug: "Slug",
+    emptyNone: "No ministries yet. Create the first one with the button above.",
+    createTitle: "New Ministry",
+    createSubtitle: "Create the ministry and assign its lead pastor in one step.",
+    createSubmit: "Create Ministry",
+    sectionMinistry: "Ministry",
+    sectionLeadPastor: "Lead Pastor",
+    fieldName: "Ministry Name",
+    fieldNamePh: "e.g. House of Prayer Ministry",
+    fieldCountryPh: "e.g. Mexico",
+    fieldCityPh: "e.g. Mexico City",
+    pastorFirstNamePh: "Pedro",
+    pastorLastNamePh: "Leader",
+    emailPh: "pastor@example.com",
+    passwordPh: "At least 8 characters",
+    deleteTitle: "Delete Ministry",
+    confirmDeletePrefix: "Are you sure you want to delete",
+    deleteMsgSuffix: "? This will ALSO delete its churches, services, users and associated reports. It cannot be undone.",
   },
   reports: {
     title:                    "Reports",

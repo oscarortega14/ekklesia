@@ -9,6 +9,7 @@ import { FormModal } from '@/components/dashboard/form-modal'
 import { FormInput, FormFieldGroup } from '@/components/dashboard/form-input'
 import { Button } from '@/components/ui/button'
 import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useI18n } from '@/lib/i18n'
 import {
   listMinistries,
   createMinistry,
@@ -51,6 +52,7 @@ const emptyForm: FormState = {
 }
 
 function SuperAdminMinisterios() {
+  const { t } = useI18n()
   const { user } = useAuthStore()
   const qc = useQueryClient()
   const [searchQuery, setSearchQuery] = useState('')
@@ -113,7 +115,7 @@ function SuperAdminMinisterios() {
 
       <div className="lg:ml-64 transition-all duration-300">
         <Header
-          title="Gestion de Ministerios"
+          title={t('ministries.title')}
           userName={user?.full_name ?? ''}
           userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
@@ -130,7 +132,7 @@ function SuperAdminMinisterios() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-slate-900">{ministries.length}</p>
-                <p className="text-sm text-slate-500">Total Ministerios</p>
+                <p className="text-sm text-slate-500">{t('ministries.statTotal')}</p>
               </div>
             </div>
           </motion.div>
@@ -140,7 +142,7 @@ function SuperAdminMinisterios() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Buscar ministerios por nombre, pais o ciudad..."
+                placeholder={t('ministries.searchPh')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all"
@@ -149,33 +151,33 @@ function SuperAdminMinisterios() {
 
             <Button onClick={openCreate} variant="blue" className="gap-2">
               <Plus className="w-4 h-4" />
-              Nuevo Ministerio
+              {t('ministries.newMinistry')}
             </Button>
           </div>
 
           {ministriesQ.error && (
             <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              No se pudo cargar la lista de ministerios.
+              {t('ministries.loadError')}
             </div>
           )}
           {(createM.error || deleteM.error) && (
             <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              No se pudo guardar el cambio. Verifica los datos e intenta de nuevo.
+              {t('common.saveError')}
             </div>
           )}
 
           <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
-            {ministriesQ.isLoading && <div className="p-6 text-slate-500">Cargando...</div>}
+            {ministriesQ.isLoading && <div className="p-6 text-slate-500">{t('common.loading')}</div>}
             {!ministriesQ.isLoading && (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-slate-200">
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Nombre</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Pais</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Ciudad</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Slug</th>
-                      <th className="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Acciones</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('common.name')}</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('ministries.colCountry')}</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('ministries.colCity')}</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('ministries.colSlug')}</th>
+                      <th className="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('common.actions')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -211,7 +213,7 @@ function SuperAdminMinisterios() {
                               className="text-red-400 hover:text-red-300 hover:bg-red-500/10 gap-1"
                             >
                               <Trash2 className="w-4 h-4" />
-                              Eliminar
+                              {t('common.delete')}
                             </Button>
                           </div>
                         </td>
@@ -220,9 +222,7 @@ function SuperAdminMinisterios() {
                     {filtered.length === 0 && (
                       <tr>
                         <td colSpan={5} className="px-6 py-12 text-center text-slate-500">
-                          {ministries.length === 0
-                            ? 'Aun no hay ministerios. Crea el primero con el boton de arriba.'
-                            : 'Sin resultados.'}
+                          {ministries.length === 0 ? t('ministries.emptyNone') : t('common.noResults')}
                         </td>
                       </tr>
                     )}
@@ -238,19 +238,19 @@ function SuperAdminMinisterios() {
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         onSubmit={submitCreate}
-        title="Nuevo Ministerio"
-        subtitle="Crea el ministerio y asigna su pastor principal en un solo paso."
+        title={t('ministries.createTitle')}
+        subtitle={t('ministries.createSubtitle')}
         icon={<Building2 className="w-6 h-6" />}
-        submitText={createM.isPending ? 'Creando...' : 'Crear Ministerio'}
+        submitText={createM.isPending ? t('common.creating') : t('ministries.createSubmit')}
         size="lg"
       >
         <div className="space-y-6">
           <section className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-300/70">Ministerio</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-300/70">{t('ministries.sectionMinistry')}</h3>
             <FormInput
-              label="Nombre del Ministerio"
+              label={t('ministries.fieldName')}
               name="name"
-              placeholder="Ej: Ministerio Casa de Oracion"
+              placeholder={t('ministries.fieldNamePh')}
               value={formData.name}
               onChange={(value) => setFormData((prev) => ({ ...prev, name: value }))}
               icon={Building2}
@@ -258,17 +258,17 @@ function SuperAdminMinisterios() {
             />
             <FormFieldGroup>
               <FormInput
-                label="Pais"
+                label={t('auth.country')}
                 name="country"
-                placeholder="Ej: Mexico"
+                placeholder={t('ministries.fieldCountryPh')}
                 value={formData.country}
                 onChange={(value) => setFormData((prev) => ({ ...prev, country: value }))}
                 icon={Globe}
               />
               <FormInput
-                label="Ciudad"
+                label={t('auth.city')}
                 name="city"
-                placeholder="Ej: Ciudad de Mexico"
+                placeholder={t('ministries.fieldCityPh')}
                 value={formData.city}
                 onChange={(value) => setFormData((prev) => ({ ...prev, city: value }))}
                 icon={MapPin}
@@ -277,21 +277,21 @@ function SuperAdminMinisterios() {
           </section>
 
           <section className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-300/70">Pastor Principal</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-300/70">{t('ministries.sectionLeadPastor')}</h3>
             <FormFieldGroup>
               <FormInput
-                label="Nombre"
+                label={t('auth.firstName')}
                 name="pastor_first_name"
-                placeholder="Pedro"
+                placeholder={t('ministries.pastorFirstNamePh')}
                 value={formData.pastor_first_name}
                 onChange={(value) => setFormData((prev) => ({ ...prev, pastor_first_name: value }))}
                 icon={User}
                 required
               />
               <FormInput
-                label="Apellido"
+                label={t('auth.lastName')}
                 name="pastor_last_name"
-                placeholder="Lider"
+                placeholder={t('ministries.pastorLastNamePh')}
                 value={formData.pastor_last_name}
                 onChange={(value) => setFormData((prev) => ({ ...prev, pastor_last_name: value }))}
                 icon={User}
@@ -300,30 +300,30 @@ function SuperAdminMinisterios() {
             </FormFieldGroup>
             <FormFieldGroup>
               <FormInput
-                label="Correo Electronico"
+                label={t('common.email')}
                 name="pastor_email"
                 type="email"
-                placeholder="pastor@ejemplo.com"
+                placeholder={t('ministries.emailPh')}
                 value={formData.pastor_email}
                 onChange={(value) => setFormData((prev) => ({ ...prev, pastor_email: value }))}
                 icon={Mail}
                 required
               />
               <FormInput
-                label="Telefono"
+                label={t('common.phone')}
                 name="pastor_phone"
                 type="tel"
-                placeholder="+52 55 1234 5678"
+                placeholder={t('auth.phonePlaceholder')}
                 value={formData.pastor_phone}
                 onChange={(value) => setFormData((prev) => ({ ...prev, pastor_phone: value }))}
                 icon={Phone}
               />
             </FormFieldGroup>
             <FormInput
-              label="Contrasena"
+              label={t('auth.password')}
               name="pastor_password"
               type="password"
-              placeholder="Minimo 8 caracteres"
+              placeholder={t('ministries.passwordPh')}
               value={formData.pastor_password}
               onChange={(value) => setFormData((prev) => ({ ...prev, pastor_password: value }))}
               icon={Lock}
@@ -337,10 +337,10 @@ function SuperAdminMinisterios() {
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={() => selectedMinistry && deleteM.mutate(selectedMinistry.id)}
-        title="Eliminar Ministerio"
-        message={`Esta seguro de que desea eliminar "${selectedMinistry?.name}"? Esta accion eliminara TAMBIEN sus iglesias, servicios, usuarios y reportes asociados. No se puede deshacer.`}
-        confirmText={deleteM.isPending ? 'Eliminando...' : 'Si, Eliminar Todo'}
-        cancelText="Cancelar"
+        title={t('ministries.deleteTitle')}
+        message={`${t('ministries.confirmDeletePrefix')} "${selectedMinistry?.name}"${t('ministries.deleteMsgSuffix')}`}
+        confirmText={deleteM.isPending ? t('common.deleting') : t('common.yesDelete')}
+        cancelText={t('common.cancel')}
         type="danger"
       />
     </div>

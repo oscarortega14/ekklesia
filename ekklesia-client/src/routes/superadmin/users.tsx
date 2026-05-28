@@ -9,6 +9,7 @@ import { FormModal } from '@/components/dashboard/form-modal'
 import { FormInput, FormSelect, FormFieldGroup } from '@/components/dashboard/form-input'
 import { Button } from '@/components/ui/button'
 import { useAuthStore, ROLE_LABELS } from '@/lib/auth/store'
+import { useI18n } from '@/lib/i18n'
 import {
   Users,
   Plus,
@@ -69,6 +70,7 @@ const emptyForm: FormData = {
 }
 
 function SuperAdminUsuarios() {
+  const { t } = useI18n()
   const { user } = useAuthStore()
   const qc = useQueryClient()
   const [searchQuery, setSearchQuery] = useState('')
@@ -186,7 +188,7 @@ function SuperAdminUsuarios() {
 
       <div className="lg:ml-64 transition-all duration-300">
         <Header
-          title="Gestion de Usuarios"
+          title={t('users.title')}
           userName={user?.full_name ?? ''}
           userRole={ROLE_LABELS[user?.role ?? ''] ?? ''}
         />
@@ -203,7 +205,7 @@ function SuperAdminUsuarios() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-slate-900">{usersQ.data?.length ?? 0}</p>
-                <p className="text-sm text-slate-500">Total Usuarios</p>
+                <p className="text-sm text-slate-500">{t('users.statTotal')}</p>
               </div>
             </div>
           </motion.div>
@@ -213,7 +215,7 @@ function SuperAdminUsuarios() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Buscar usuarios..."
+                placeholder={t('users.searchPh')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all"
@@ -230,30 +232,30 @@ function SuperAdminUsuarios() {
                       roleFilter === role ? 'bg-blue-100 text-blue-700' : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
-                    {role === 'all' ? 'Todos' : ROLE_LABELS[role]}
+                    {role === 'all' ? t('users.filterAll') : ROLE_LABELS[role]}
                   </button>
                 ))}
               </div>
 
               <Button onClick={openCreate} variant="blue" className="gap-2">
                 <Plus className="w-4 h-4" />
-                Nuevo Usuario
+                {t('users.newUser')}
               </Button>
             </div>
           </div>
 
           <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
-            {usersQ.isLoading && <div className="p-6 text-slate-500">Cargando...</div>}
-            {usersQ.error && <div className="p-6 text-red-700">Error al cargar usuarios.</div>}
+            {usersQ.isLoading && <div className="p-6 text-slate-500">{t('common.loading')}</div>}
+            {usersQ.error && <div className="p-6 text-red-700">{t('users.loadError')}</div>}
             {!usersQ.isLoading && !usersQ.error && (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-slate-200">
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Usuario</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Rol</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Iglesia</th>
-                      <th className="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Acciones</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colUser')}</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colRole')}</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colChurch')}</th>
+                      <th className="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('common.actions')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -304,21 +306,21 @@ function SuperAdminUsuarios() {
                                     className="w-full px-4 py-2.5 flex items-center gap-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
                                   >
                                     <Eye className="w-4 h-4" />
-                                    Ver perfil
+                                    {t('users.viewProfile')}
                                   </button>
                                   <button
                                     onClick={() => openEdit(u)}
                                     className="w-full px-4 py-2.5 flex items-center gap-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
                                   >
                                     <Edit2 className="w-4 h-4" />
-                                    Editar
+                                    {t('common.edit')}
                                   </button>
                                   <button
                                     onClick={() => openDelete(u)}
                                     className="w-full px-4 py-2.5 flex items-center gap-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
                                   >
                                     <Trash2 className="w-4 h-4" />
-                                    Eliminar
+                                    {t('common.delete')}
                                   </button>
                                 </motion.div>
                               )}
@@ -328,7 +330,7 @@ function SuperAdminUsuarios() {
                       </tr>
                     ))}
                     {filtered.length === 0 && (
-                      <tr><td colSpan={4} className="px-6 py-8 text-center text-slate-500">Sin resultados.</td></tr>
+                      <tr><td colSpan={4} className="px-6 py-8 text-center text-slate-500">{t('common.noResults')}</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -342,30 +344,30 @@ function SuperAdminUsuarios() {
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         onSubmit={submitCreate}
-        title="Nuevo Usuario"
-        subtitle="Crea un nuevo usuario en el sistema"
+        title={t('users.createTitle')}
+        subtitle={t('users.createSubtitle')}
         icon={<User className="w-6 h-6" />}
-        submitText={createM.isPending ? 'Creando...' : 'Crear Usuario'}
+        submitText={createM.isPending ? t('common.creating') : t('users.createSubmit')}
         size="lg"
       >
         <div className="space-y-4">
           <FormFieldGroup>
-            <FormInput label="Nombre" name="first_name" placeholder="Juan" value={formData.first_name} onChange={(v) => setFormData({ ...formData, first_name: v })} icon={User} required />
-            <FormInput label="Apellido" name="last_name" placeholder="Perez" value={formData.last_name} onChange={(v) => setFormData({ ...formData, last_name: v })} icon={User} required />
+            <FormInput label={t('auth.firstName')} name="first_name" placeholder={t('users.fieldFirstNamePh')} value={formData.first_name} onChange={(v) => setFormData({ ...formData, first_name: v })} icon={User} required />
+            <FormInput label={t('auth.lastName')} name="last_name" placeholder={t('users.fieldLastNamePh')} value={formData.last_name} onChange={(v) => setFormData({ ...formData, last_name: v })} icon={User} required />
           </FormFieldGroup>
           <FormFieldGroup>
-            <FormInput label="Correo Electronico" name="email" type="email" placeholder="usuario@ejemplo.com" value={formData.email} onChange={(v) => setFormData({ ...formData, email: v })} icon={Mail} required />
-            <FormInput label="Telefono" name="phone" type="tel" placeholder="+52 55 1234 5678" value={formData.phone} onChange={(v) => setFormData({ ...formData, phone: v })} icon={Phone} />
+            <FormInput label={t('common.email')} name="email" type="email" placeholder={t('auth.emailPlaceholder')} value={formData.email} onChange={(v) => setFormData({ ...formData, email: v })} icon={Mail} required />
+            <FormInput label={t('common.phone')} name="phone" type="tel" placeholder={t('auth.phonePlaceholder')} value={formData.phone} onChange={(v) => setFormData({ ...formData, phone: v })} icon={Phone} />
           </FormFieldGroup>
           <FormFieldGroup>
-            <FormInput label="Contrasena" name="password" type="password" placeholder="Minimo 8 caracteres" value={formData.password} onChange={(v) => setFormData({ ...formData, password: v })} required />
-            <FormSelect label="Rol" name="role" value={formData.role} onChange={(v) => setFormData({ ...formData, role: v as UserRole })} options={roleOptions} icon={Shield} required />
+            <FormInput label={t('auth.password')} name="password" type="password" placeholder={t('users.passwordPh')} value={formData.password} onChange={(v) => setFormData({ ...formData, password: v })} required />
+            <FormSelect label={t('users.fieldRole')} name="role" value={formData.role} onChange={(v) => setFormData({ ...formData, role: v as UserRole })} options={roleOptions} icon={Shield} required />
           </FormFieldGroup>
           <FormFieldGroup>
-            <FormSelect label="Ministerio" name="ministry_id" value={String(formData.ministry_id)} onChange={(v) => setFormData({ ...formData, ministry_id: v ? Number(v) : '' })} options={ministryOptions} icon={Shield} required />
-            <FormSelect label="Iglesia" name="church_id" value={String(formData.church_id)} onChange={(v) => setFormData({ ...formData, church_id: v ? Number(v) : '' })} options={churchOptions} icon={Church} />
+            <FormSelect label={t('users.fieldMinistry')} name="ministry_id" value={String(formData.ministry_id)} onChange={(v) => setFormData({ ...formData, ministry_id: v ? Number(v) : '' })} options={ministryOptions} icon={Shield} required />
+            <FormSelect label={t('users.fieldChurch')} name="church_id" value={String(formData.church_id)} onChange={(v) => setFormData({ ...formData, church_id: v ? Number(v) : '' })} options={churchOptions} icon={Church} />
           </FormFieldGroup>
-          {createM.error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">Error al crear usuario.</div>}
+          {createM.error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{t('users.createError')}</div>}
         </div>
       </FormModal>
 
@@ -373,22 +375,22 @@ function SuperAdminUsuarios() {
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
         onSubmit={submitUpdate}
-        title="Editar Usuario"
+        title={t('users.editTitle')}
         subtitle={selectedUser?.full_name}
         icon={<User className="w-6 h-6" />}
-        submitText={updateM.isPending ? 'Guardando...' : 'Guardar Cambios'}
+        submitText={updateM.isPending ? t('common.saving') : t('common.saveChanges')}
         size="lg"
       >
         <div className="space-y-4">
           <FormFieldGroup>
-            <FormInput label="Nombre" name="first_name" placeholder="Juan" value={formData.first_name} onChange={(v) => setFormData({ ...formData, first_name: v })} icon={User} required />
-            <FormInput label="Apellido" name="last_name" placeholder="Perez" value={formData.last_name} onChange={(v) => setFormData({ ...formData, last_name: v })} icon={User} required />
+            <FormInput label={t('auth.firstName')} name="first_name" placeholder={t('users.fieldFirstNamePh')} value={formData.first_name} onChange={(v) => setFormData({ ...formData, first_name: v })} icon={User} required />
+            <FormInput label={t('auth.lastName')} name="last_name" placeholder={t('users.fieldLastNamePh')} value={formData.last_name} onChange={(v) => setFormData({ ...formData, last_name: v })} icon={User} required />
           </FormFieldGroup>
           <FormFieldGroup>
-            <FormInput label="Telefono" name="phone" type="tel" placeholder="+52 55 1234 5678" value={formData.phone} onChange={(v) => setFormData({ ...formData, phone: v })} icon={Phone} />
-            <FormSelect label="Iglesia" name="church_id" value={String(formData.church_id)} onChange={(v) => setFormData({ ...formData, church_id: v ? Number(v) : '' })} options={churchOptions} icon={Church} />
+            <FormInput label={t('common.phone')} name="phone" type="tel" placeholder={t('auth.phonePlaceholder')} value={formData.phone} onChange={(v) => setFormData({ ...formData, phone: v })} icon={Phone} />
+            <FormSelect label={t('users.fieldChurch')} name="church_id" value={String(formData.church_id)} onChange={(v) => setFormData({ ...formData, church_id: v ? Number(v) : '' })} options={churchOptions} icon={Church} />
           </FormFieldGroup>
-          {updateM.error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">Error al guardar cambios.</div>}
+          {updateM.error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{t('common.saveError')}</div>}
         </div>
       </FormModal>
 
@@ -396,10 +398,10 @@ function SuperAdminUsuarios() {
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={() => selectedUser && deleteM.mutate(selectedUser.id)}
-        title="Eliminar Usuario"
-        message={`Esta seguro de que desea eliminar al usuario "${selectedUser?.full_name}"? Esta accion no se puede deshacer.`}
-        confirmText={deleteM.isPending ? 'Eliminando...' : 'Si, Eliminar'}
-        cancelText="Cancelar"
+        title={t('users.deleteTitle')}
+        message={`${t('users.confirmDeletePrefix')} "${selectedUser?.full_name}"${t('users.deleteMsgSuffix')}`}
+        confirmText={deleteM.isPending ? t('common.deleting') : t('common.yesDelete')}
+        cancelText={t('common.cancel')}
         type="danger"
       />
     </div>
