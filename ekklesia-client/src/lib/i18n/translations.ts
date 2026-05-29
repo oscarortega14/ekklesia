@@ -100,12 +100,9 @@ export interface TranslationKeys {
     settings: string
     pastors: string
     services: string
-    finances: string
     assistants: string
-    help: string
     myChurches: string
     attendance: string
-    treasury: string
   }
   dashboard: {
     title: string
@@ -168,8 +165,6 @@ export interface TranslationKeys {
   }
   superadminDashboard: {
     title: string
-    userName: string
-    userRole: string
     totalChurches: string
     activePastors: string
     servicesThisMonth: string
@@ -178,23 +173,7 @@ export interface TranslationKeys {
     generalAttendanceSubtitle: string
     incomeDistribution: string
     incomeDistributionSubtitle: string
-    newChurch: string
-    filter: string
-    export: string
     registeredChurches: string
-    recentActivity: string
-    activity1Action: string
-    activity1Details: string
-    activity1Time: string
-    activity2Action: string
-    activity2Details: string
-    activity2Time: string
-    activity3Action: string
-    activity3Details: string
-    activity3Time: string
-    activity4Action: string
-    activity4Details: string
-    activity4Time: string
     colName: string
     colLeadPastor: string
     colMembers: string
@@ -202,13 +181,6 @@ export interface TranslationKeys {
     colStatus: string
     statusActive: string
     statusPending: string
-    monthJan: string
-    monthFeb: string
-    monthMar: string
-    monthApr: string
-    monthMay: string
-    monthJun: string
-    monthJul: string
   }
   churches: {
     title: string
@@ -649,12 +621,9 @@ const es: TranslationKeys = {
     settings: "Configuracion",
     pastors: "Pastores",
     services: "Servicios",
-    finances: "Finanzas",
     assistants: "Asistentes",
-    help: "Ayuda",
     myChurches: "Mis Iglesias",
     attendance: "Asistencia",
-    treasury: "Tesoreria",
   },
   dashboard: {
     title: "Panel Principal",
@@ -717,8 +686,6 @@ const es: TranslationKeys = {
   },
   superadminDashboard: {
     title: "Dashboard Super Admin",
-    userName: "Admin Principal",
-    userRole: "Super Administrador",
     totalChurches: "Total Iglesias",
     activePastors: "Pastores Activos",
     servicesThisMonth: "Servicios este Mes",
@@ -727,23 +694,7 @@ const es: TranslationKeys = {
     generalAttendanceSubtitle: "Promedio mensual de asistencia",
     incomeDistribution: "Distribucion de Ingresos",
     incomeDistributionSubtitle: "Por tipo de contribucion",
-    newChurch: "Nueva Iglesia",
-    filter: "Filtrar",
-    export: "Exportar",
     registeredChurches: "Iglesias Registradas",
-    recentActivity: "Actividad Reciente",
-    activity1Action: "Nueva iglesia creada",
-    activity1Details: "Iglesia Nueva Vida en Queretaro",
-    activity1Time: "Hace 2 horas",
-    activity2Action: "Pastor asignado",
-    activity2Details: "Juan Lopez asignado a Iglesia del Sur",
-    activity2Time: "Hace 5 horas",
-    activity3Action: "Reporte generado",
-    activity3Details: "Reporte mensual de asistencia",
-    activity3Time: "Hace 1 dia",
-    activity4Action: "Servicio registrado",
-    activity4Details: "Culto dominical en Iglesia Central",
-    activity4Time: "Hace 2 dias",
     colName: "Nombre",
     colLeadPastor: "Pastor Principal",
     colMembers: "Miembros",
@@ -751,13 +702,6 @@ const es: TranslationKeys = {
     colStatus: "Estado",
     statusActive: "Activa",
     statusPending: "Pendiente",
-    monthJan: "Ene",
-    monthFeb: "Feb",
-    monthMar: "Mar",
-    monthApr: "Abr",
-    monthMay: "May",
-    monthJun: "Jun",
-    monthJul: "Jul",
   },
   churches: {
     title: "Gestion de Iglesias",
@@ -1222,12 +1166,9 @@ const en: TranslationKeys = {
     settings: "Settings",
     pastors: "Pastors",
     services: "Services",
-    finances: "Finances",
     assistants: "Assistants",
-    help: "Help",
     myChurches: "My Churches",
     attendance: "Attendance",
-    treasury: "Treasury",
   },
   dashboard: {
     title: "Dashboard",
@@ -1290,8 +1231,6 @@ const en: TranslationKeys = {
   },
   superadminDashboard: {
     title: "Super Admin Dashboard",
-    userName: "Primary Admin",
-    userRole: "Super Administrator",
     totalChurches: "Total Churches",
     activePastors: "Active Pastors",
     servicesThisMonth: "Services this Month",
@@ -1300,23 +1239,7 @@ const en: TranslationKeys = {
     generalAttendanceSubtitle: "Monthly average attendance",
     incomeDistribution: "Income Distribution",
     incomeDistributionSubtitle: "By contribution type",
-    newChurch: "New Church",
-    filter: "Filter",
-    export: "Export",
     registeredChurches: "Registered Churches",
-    recentActivity: "Recent Activity",
-    activity1Action: "New church created",
-    activity1Details: "New Life Church in Queretaro",
-    activity1Time: "2 hours ago",
-    activity2Action: "Pastor assigned",
-    activity2Details: "Juan Lopez assigned to South Church",
-    activity2Time: "5 hours ago",
-    activity3Action: "Report generated",
-    activity3Details: "Monthly attendance report",
-    activity3Time: "1 day ago",
-    activity4Action: "Service registered",
-    activity4Details: "Sunday service at Central Church",
-    activity4Time: "2 days ago",
     colName: "Name",
     colLeadPastor: "Lead Pastor",
     colMembers: "Members",
@@ -1324,13 +1247,6 @@ const en: TranslationKeys = {
     colStatus: "Status",
     statusActive: "Active",
     statusPending: "Pending",
-    monthJan: "Jan",
-    monthFeb: "Feb",
-    monthMar: "Mar",
-    monthApr: "Apr",
-    monthMay: "May",
-    monthJun: "Jun",
-    monthJul: "Jul",
   },
   churches: {
     title: "Church Management",
