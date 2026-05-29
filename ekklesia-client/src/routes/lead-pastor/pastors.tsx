@@ -10,6 +10,8 @@ import { FormInput, FormSelect, FormFieldGroup } from "@/components/dashboard/fo
 import { Button } from "@/components/ui/button"
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n, useRoleLabel } from '@/lib/i18n'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   listUsers,
   createUser,
@@ -95,6 +97,8 @@ function PastorPrincipalPastores() {
       (p.church_name ?? '').toLowerCase().includes(q)
     )
   }, [pastors, searchQuery])
+
+  const { page, setPage, totalPages, pageItems: pagePastors } = usePagedList(filteredPastors, 9, searchQuery)
 
   const churchOptions = (churchesQ.data ?? []).map((c) => ({ value: String(c.id), label: c.name }))
 
@@ -213,7 +217,7 @@ function PastorPrincipalPastores() {
             <div className="py-16 text-center text-blue-300/60">{t('common.loading')}</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPastors.map((pastor, index) => (
+              {pagePastors.map((pastor, index) => (
                 <motion.div
                   key={pastor.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -299,6 +303,8 @@ function PastorPrincipalPastores() {
               <p className="text-blue-300/60">{t('pastors.emptyNoResults')}</p>
             </motion.div>
           )}
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="dark" />
         </main>
       </div>
 

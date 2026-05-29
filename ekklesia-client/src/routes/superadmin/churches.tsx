@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n } from '@/lib/i18n'
 import { DetailModal } from '@/components/dashboard/detail-modal'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   listChurches,
   createChurch,
@@ -108,6 +110,8 @@ function SuperAdminIglesias() {
       (c.city ?? '').toLowerCase().includes(q)
     )
   }, [churches, searchQuery])
+
+  const { page, setPage, totalPages, pageItems: pageChurches } = usePagedList(filteredChurches, 9, searchQuery)
 
   const ministryOptions = (ministriesQ.data ?? []).map((m) => ({ value: String(m.id), label: m.name }))
 
@@ -263,7 +267,7 @@ function SuperAdminIglesias() {
                   exit={{ opacity: 0 }}
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
-                  {filteredChurches.map((church, index) => (
+                  {pageChurches.map((church, index) => (
                     <NetflixCard
                       key={church.id}
                       title={church.name}
@@ -302,7 +306,7 @@ function SuperAdminIglesias() {
                   exit={{ opacity: 0 }}
                   className="space-y-3"
                 >
-                  {filteredChurches.map((church, index) => (
+                  {pageChurches.map((church, index) => (
                     <motion.div
                       key={church.id}
                       initial={{ opacity: 0, x: -20 }}
@@ -390,6 +394,8 @@ function SuperAdminIglesias() {
               )}
             </motion.div>
           )}
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="light" />
         </main>
       </div>
 

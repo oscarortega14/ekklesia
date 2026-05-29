@@ -10,6 +10,8 @@ import { FormInput, FormFieldGroup } from '@/components/dashboard/form-input'
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n } from '@/lib/i18n'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   listMinistries,
   createMinistry,
@@ -88,6 +90,8 @@ function SuperAdminMinisterios() {
       (m.city ?? '').toLowerCase().includes(q)
     )
   }, [ministries, searchQuery])
+
+  const { page, setPage, totalPages, pageItems } = usePagedList(filtered, 10, searchQuery)
 
   const openCreate = () => { setFormData(emptyForm); setIsCreateModalOpen(true) }
   const openDelete = (m: MinistryRow) => { setSelectedMinistry(m); setIsDeleteModalOpen(true) }
@@ -179,7 +183,7 @@ function SuperAdminMinisterios() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {filtered.map((m) => (
+                    {pageItems.map((m) => (
                       <tr key={m.id} className="hover:bg-slate-50 transition-colors group">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
@@ -229,6 +233,8 @@ function SuperAdminMinisterios() {
               </div>
             )}
           </div>
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="light" />
         </main>
       </div>
 

@@ -11,6 +11,8 @@ import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n, useRoleLabel } from '@/lib/i18n'
 import { DetailModal } from '@/components/dashboard/detail-modal'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   Users,
   Plus,
@@ -132,6 +134,8 @@ function SuperAdminUsuarios() {
       return matchesQ && matchesRole
     })
   }, [usersQ.data, searchQuery, roleFilter])
+
+  const { page, setPage, totalPages, pageItems } = usePagedList(filtered, 10, `${searchQuery}|${roleFilter}`)
 
   const churchOptions   = (churchesQ.data   ?? []).map((c) => ({ value: String(c.id), label: c.name }))
   const ministryOptions = (ministriesQ.data ?? []).map((m) => ({ value: String(m.id), label: m.name }))
@@ -261,7 +265,7 @@ function SuperAdminUsuarios() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {filtered.map((u) => (
+                    {pageItems.map((u) => (
                       <tr key={u.id} className="hover:bg-slate-50 transition-colors group">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
@@ -339,6 +343,8 @@ function SuperAdminUsuarios() {
               </div>
             )}
           </div>
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="light" />
         </main>
       </div>
 

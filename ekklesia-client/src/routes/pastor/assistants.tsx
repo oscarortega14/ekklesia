@@ -10,6 +10,8 @@ import { FormInput, FormFieldGroup } from "@/components/dashboard/form-input"
 import { Button } from "@/components/ui/button"
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n, useRoleLabel } from '@/lib/i18n'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   listUsers,
   createUser,
@@ -90,6 +92,8 @@ function PastorAyudantes() {
       (h.email ?? '').toLowerCase().includes(q)
     )
   }, [helpers, searchQuery])
+
+  const { page, setPage, totalPages, pageItems: pageHelpers } = usePagedList(filteredHelpers, 8, searchQuery)
 
   const stats = [
     { label: t('assistants.statTotal'),     value: helpers.length, icon: Users },
@@ -215,7 +219,7 @@ function PastorAyudantes() {
               transition={{ delay: 0.2 }}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
-              {filteredHelpers.map((helper, index) => (
+              {pageHelpers.map((helper, index) => (
                 <motion.div
                   key={helper.id}
                   initial={{ opacity: 0, x: -20 }}
@@ -301,6 +305,8 @@ function PastorAyudantes() {
               <p className="text-blue-300/60">{t('assistants.empty')}</p>
             </motion.div>
           )}
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="dark" />
         </main>
       </div>
 

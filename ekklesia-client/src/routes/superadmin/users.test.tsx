@@ -137,4 +137,21 @@ describe('SuperAdmin Users page', () => {
     expect(within(dialog).getByText('ana@demo.dev')).toBeInTheDocument()
     expect(within(dialog).getByText('Min A')).toBeInTheDocument()
   })
+
+  it('paginates the table at 10 rows per page', async () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({
+      ...USERS[0], id: 100 + i, first_name: `User${i + 1}`, full_name: `User ${i + 1}`, email: `u${i + 1}@demo.dev`,
+    }))
+    vi.mocked(listUsers).mockResolvedValue(many as never)
+    renderPage()
+
+    await screen.findByText('User 1')
+    expect(screen.getByText('1 / 2')).toBeInTheDocument()
+    expect(screen.queryByText('User 11')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: /Siguiente/ }))
+
+    expect(await screen.findByText('User 11')).toBeInTheDocument()
+    expect(screen.queryByText('User 1')).not.toBeInTheDocument()
+  })
 })

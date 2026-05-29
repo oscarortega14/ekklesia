@@ -11,6 +11,8 @@ import { FormInput, FormSelect, FormFieldGroup } from "@/components/dashboard/fo
 import { Button } from "@/components/ui/button"
 import { useAuthStore } from '@/lib/auth/store'
 import { useI18n } from '@/lib/i18n'
+import { Pager } from '@/components/dashboard/pager'
+import { usePagedList } from '@/hooks/use-paged-list'
 import {
   listChurches,
   createChurch,
@@ -93,6 +95,8 @@ function PastorPrincipalIglesias() {
       (c.city ?? '').toLowerCase().includes(q)
     )
   }, [churches, searchQuery])
+
+  const { page, setPage, totalPages, pageItems: pageChurches } = usePagedList(filteredChurches, 9, searchQuery)
 
   const stats = [
     { label: t('churches.statMine'),     value: churches.length, icon: Church },
@@ -216,7 +220,7 @@ function PastorPrincipalIglesias() {
             <div className="py-16 text-center text-blue-300/60">{t('common.loading')}</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredChurches.map((church, index) => (
+              {pageChurches.map((church, index) => (
                 <NetflixCard
                   key={church.id}
                   title={church.name}
@@ -257,6 +261,8 @@ function PastorPrincipalIglesias() {
               </p>
             </motion.div>
           )}
+
+          <Pager page={page} totalPages={totalPages} onPageChange={setPage} tone="dark" />
         </main>
       </div>
 
