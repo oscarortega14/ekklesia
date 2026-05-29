@@ -15,6 +15,7 @@ import {
   ClipboardList,
   Bell,
   Building2,
+  HandCoins,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useI18n } from "@/lib/i18n"
@@ -56,6 +57,7 @@ const roleNavItems: Record<string, NavItem[]> = {
     { icon: ClipboardList, labelKey: "nav.reports", href: "/pastor/reports" },
     { icon: Users, labelKey: "nav.assistants", href: "/pastor/assistants" },
     { icon: Calendar, labelKey: "nav.services", href: "/pastor/services" },
+    { icon: HandCoins, labelKey: "nav.offerings", href: "/pastor/offerings" },
     { icon: Bell, labelKey: "nav.notifications", href: "/pastor/notifications" },
     { icon: Settings, labelKey: "nav.settings", href: "/pastor/settings" },
   ],
@@ -63,6 +65,7 @@ const roleNavItems: Record<string, NavItem[]> = {
     { icon: LayoutDashboard, labelKey: "nav.dashboard", href: "/assistant" },
     { icon: ClipboardList, labelKey: "nav.attendance", href: "/assistant/attendance" },
     { icon: ClipboardList, labelKey: "nav.reports", href: "/assistant/reports" },
+    { icon: HandCoins, labelKey: "nav.offerings", href: "/assistant/offerings" },
     { icon: Bell, labelKey: "nav.notifications", href: "/assistant/notifications" },
     { icon: Settings, labelKey: "nav.settings", href: "/assistant/settings" },
   ],

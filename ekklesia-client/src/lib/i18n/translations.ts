@@ -100,6 +100,7 @@ export interface TranslationKeys {
     settings: string
     pastors: string
     services: string
+    offerings: string
     assistants: string
     myChurches: string
     attendance: string
@@ -402,6 +403,20 @@ export interface TranslationKeys {
     savedToast: string
     saveFailedToast: string
   }
+  offerings: {
+    title: string
+    servicesHeader: string
+    noServices: string
+    recordButton: string
+    hasContributions: string
+    typeLabel: string
+    notesLabel: string
+    notesPlaceholder: string
+    save: string
+    savedToast: string
+    saveFailedToast: string
+    loadError: string
+  }
   services: {
     title: string
     subtitlePastor: string
@@ -621,6 +636,7 @@ const es: TranslationKeys = {
     settings: "Configuracion",
     pastors: "Pastores",
     services: "Servicios",
+    offerings: "Ofrendas",
     assistants: "Asistentes",
     myChurches: "Mis Iglesias",
     attendance: "Asistencia",
@@ -947,6 +963,20 @@ const es: TranslationKeys = {
     savedToast:            "Reporte guardado",
     saveFailedToast:       "No se pudo guardar el reporte. Inténtalo de nuevo."
   },
+  offerings: {
+    title:            "Registrar ofrendas",
+    servicesHeader:   "Servicios",
+    noServices:       "No hay servicios para registrar ofrendas.",
+    recordButton:     "Registrar ofrenda",
+    hasContributions: "Con ofrendas",
+    typeLabel:        "Tipo de ofrenda",
+    notesLabel:       "Notas (opcional)",
+    notesPlaceholder: "Detalle de la ofrenda...",
+    save:             "Guardar ofrenda",
+    savedToast:       "Ofrenda registrada",
+    saveFailedToast:  "No se pudo registrar la ofrenda.",
+    loadError:        "No se pudieron cargar los servicios."
+  },
   services: {
     title:                "Servicios y solicitudes",
     subtitlePastor:       "Resumen de tu iglesia",
@@ -1166,6 +1196,7 @@ const en: TranslationKeys = {
     settings: "Settings",
     pastors: "Pastors",
     services: "Services",
+    offerings: "Offerings",
     assistants: "Assistants",
     myChurches: "My Churches",
     attendance: "Attendance",
@@ -1491,6 +1522,20 @@ const en: TranslationKeys = {
     notesPlaceholder:      "Anything notable about the service...",
     savedToast:            "Report saved",
     saveFailedToast:       "Couldn't save the report. Try again."
+  },
+  offerings: {
+    title:            "Record offerings",
+    servicesHeader:   "Services",
+    noServices:       "No services available to record offerings.",
+    recordButton:     "Record offering",
+    hasContributions: "Has offerings",
+    typeLabel:        "Offering type",
+    notesLabel:       "Notes (optional)",
+    notesPlaceholder: "Offering details...",
+    save:             "Save offering",
+    savedToast:       "Offering recorded",
+    saveFailedToast:  "Could not record the offering.",
+    loadError:        "Could not load services."
   },
   services: {
     title:                "Services and requests",
