@@ -12,10 +12,8 @@ import {
   ChevronLeft,
   ChevronRight,
   UserCog,
-  Wallet,
   ClipboardList,
   Bell,
-  HelpCircle,
   Building2,
 } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -49,7 +47,6 @@ const roleNavItems: Record<string, NavItem[]> = {
     { icon: UserCog, labelKey: "nav.pastors", href: "/lead-pastor/pastors" },
     { icon: Calendar, labelKey: "nav.services", href: "/lead-pastor/services" },
     { icon: BarChart3, labelKey: "nav.reports", href: "/lead-pastor/reports" },
-    { icon: Wallet, labelKey: "nav.finances", href: "/lead-pastor/finances" },
     { icon: Bell, labelKey: "nav.notifications", href: "/lead-pastor/notifications" },
     { icon: Settings, labelKey: "nav.settings", href: "/lead-pastor/settings" },
   ],
@@ -68,7 +65,6 @@ const roleNavItems: Record<string, NavItem[]> = {
     { icon: ClipboardList, labelKey: "nav.reports", href: "/assistant/reports" },
     { icon: Bell, labelKey: "nav.notifications", href: "/assistant/notifications" },
     { icon: Settings, labelKey: "nav.settings", href: "/assistant/settings" },
-    { icon: HelpCircle, labelKey: "nav.help", href: "/assistant/help" },
   ],
 }
 
