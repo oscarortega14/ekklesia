@@ -46,7 +46,7 @@ jobs:
           bundler-cache: true
 
       - name: Prepare RuboCop cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         env:
           DEPENDENCIES_HASH: ${{ hashFiles('ekklesia-api/.ruby-version', 'ekklesia-api/**/.rubocop.yml', 'ekklesia-api/**/.rubocop_todo.yml', 'ekklesia-api/Gemfile.lock') }}
         with:
