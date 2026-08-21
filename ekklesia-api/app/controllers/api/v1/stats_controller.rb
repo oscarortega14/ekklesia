@@ -10,16 +10,17 @@ module Api
       def attendance_timeline
         authorize :stats, :show?
 
-        scope = AttendanceReport.where(submitted_at: 7.months.ago.beginning_of_month..)
-        scope = scope.joins(:service).where(services: { church_id: current_user.church_id }) if current_user.pastor? || current_user.assistant?
+        # Upper bound where the old query had none. A submitted_at in the future
+        # is a data error rather than a report, and the range has to be closed.
+        query = rollup(AttendanceTotalsRollup)
+                  .between(7.months.ago.beginning_of_month.to_date, Date.current)
+        query = query.for(church_id: current_user.church_id) if own_church_only?
 
-        totals_by_month = scope.group("DATE_TRUNC('month', submitted_at)").sum(:total)
-
-        timeline = totals_by_month.map do |month_date, total|
+        timeline = query.by(submitted_on: :month).total.map do |month, total|
           {
-            month: month_date.strftime("%Y-%m"),
-            label: I18n.l(month_date, format: "%b").capitalize,
-            total: total.to_i
+            month: month.strftime("%Y-%m"),
+            label: I18n.l(month, format: "%b").capitalize,
+            total: total
           }
         end.sort_by { |p| p[:month] }
 
@@ -29,12 +30,13 @@ module Api
       def contributions_breakdown
         authorize :stats, :show?
 
-        scope = Contribution.where(submitted_at: Time.current.all_month)
-        scope = scope.joins(:service).where(services: { church_id: current_user.church_id }) if current_user.pastor? || current_user.assistant?
+        query = rollup(ContributionTotalsRollup)
+                  .between(Date.current.beginning_of_month, Date.current.end_of_month)
+        query = query.for(church_id: current_user.church_id) if own_church_only?
 
-        amounts_by_type = scope.group(:type).sum(:amount)
-
-        breakdown = amounts_by_type.map do |type, amount|
+        breakdown = query.by(:type).amount.map do |type, amount|
+          # to_f, not the BigDecimal: it would serialise as a JSON string and
+          # change what this endpoint has always returned.
           { type: type, amount: amount.to_f }
         end
 
@@ -42,6 +44,20 @@ module Api
       end
 
       private
+
+      # Grain reads raw SQL against the rollup table, so acts_as_tenant's default
+      # scope does not reach it and the tenant has to be named. A superadmin
+      # spanning every ministry is the same case set_tenant already handles by
+      # leaving current_tenant nil — said out loud here, because a read that
+      # simply omitted the tenant would look identical and leak.
+      def rollup(klass)
+        tenant = ActsAsTenant.current_tenant
+        tenant ? klass.for(ministry_id: tenant.id) : klass.across_tenants
+      end
+
+      def own_church_only?
+        current_user.pastor? || current_user.assistant?
+      end
 
       def stats_for_current_user
         case current_user.role.to_sym
@@ -61,8 +77,8 @@ module Api
           total_churches:             Church.count,
           total_users:                User.where.not(role: :superadmin).count,
           services_this_month:        Service.where(scheduled_at: Time.current.all_month).count,
-          total_contributions_amount: Contribution.sum(:amount).to_f,
-          total_attendance:           AttendanceReport.sum(:total)
+          total_contributions_amount: rollup(ContributionTotalsRollup).amount.to_f,
+          total_attendance:           rollup(AttendanceTotalsRollup).total
         }
       end
 
@@ -73,8 +89,8 @@ module Api
           # User is not tenant-scoped via acts_as_tenant; filter by ministry_id manually.
           pastors_count:       User.where(role: :pastor, ministry_id: current_user.ministry_id).count,
           services_this_month: Service.where(scheduled_at: Time.current.all_month).count,
-          total_attendance:    AttendanceReport.sum(:total),
-          total_contributions: Contribution.sum(:amount).to_f
+          total_attendance:    rollup(AttendanceTotalsRollup).total,
+          total_contributions: rollup(ContributionTotalsRollup).amount.to_f
         }
       end
 

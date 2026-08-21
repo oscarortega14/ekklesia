@@ -18,6 +18,14 @@ gem 'acts_as_tenant', '~> 1.0'
 # Authorization
 gem 'pundit', '~> 2.3'
 
+# Pre-aggregated dashboard tables, kept in step by database triggers.
+gem 'grain', '~> 0.0.2'
+
+# Background jobs. The app was already configured for it — queue.yml,
+# recurring.yml, bin/jobs, the puma plugin — with the gem missing, so
+# NotifyJob ran in memory and was lost on every restart.
+gem 'solid_queue', '~> 1.7'
+
 # Pagination
 gem 'kaminari', '~> 1.2'
 

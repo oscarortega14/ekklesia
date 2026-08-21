@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_26_192531) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_21_140101) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -50,7 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_26_192531) do
     t.text "notes"
     t.bigint "reported_by_id", null: false
     t.bigint "service_id", null: false
-    t.datetime "submitted_at"
+    t.datetime "submitted_at", null: false
     t.integer "total", default: 0, null: false
     t.datetime "updated_at", null: false
     t.integer "youth", default: 0, null: false
@@ -80,13 +80,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_26_192531) do
     t.text "notes"
     t.bigint "reported_by_id", null: false
     t.bigint "service_id", null: false
-    t.datetime "submitted_at"
+    t.datetime "submitted_at", null: false
     t.string "type", null: false
     t.datetime "updated_at", null: false
     t.index ["ministry_id"], name: "index_contributions_on_ministry_id"
     t.index ["reported_by_id"], name: "index_contributions_on_reported_by_id"
     t.index ["service_id"], name: "index_contributions_on_service_id"
     t.index ["type"], name: "index_contributions_on_type"
+  end
+
+  create_table "grain_attendance_totals_rollups", primary_key: ["ministry_id", "submitted_on", "church_id", "service_type"], force: :cascade do |t|
+    t.bigint "adults", default: 0, null: false
+    t.bigint "children", default: 0, null: false
+    t.bigint "church_id", null: false
+    t.bigint "ministry_id", null: false
+    t.bigint "reports", default: 0, null: false
+    t.string "service_type", null: false
+    t.date "submitted_on", null: false
+    t.bigint "total", default: 0, null: false
+    t.bigint "youth", default: 0, null: false
+  end
+
+  create_table "grain_change_log", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "operation", null: false
+    t.jsonb "previous"
+    t.text "row_id", null: false
+    t.text "source_table", null: false
+  end
+
+  create_table "grain_contribution_totals_rollups", primary_key: ["ministry_id", "submitted_on", "church_id", "service_type", "type", "currency"], force: :cascade do |t|
+    t.decimal "amount", default: "0.0", null: false
+    t.bigint "church_id", null: false
+    t.bigint "contributions", default: 0, null: false
+    t.string "currency", null: false
+    t.bigint "ministry_id", null: false
+    t.string "service_type", null: false
+    t.date "submitted_on", null: false
+    t.string "type", null: false
   end
 
   create_table "ministries", force: :cascade do |t|

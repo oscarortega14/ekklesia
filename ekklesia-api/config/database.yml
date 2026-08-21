@@ -7,9 +7,17 @@ default: &default
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
   port: <%= ENV.fetch("DB_PORT", "5435") %>
 
+# Multi-database like production, so the queue lives in the same place in both.
+# Solid Queue's schema is loaded from db/queue_schema.rb: Rails derives that name
+# from the database key, which is why there are no migrations for it.
 development:
-  <<: *default
-  database: ekklesia_api_development
+  primary:
+    <<: *default
+    database: ekklesia_api_development
+  queue:
+    <<: *default
+    database: ekklesia_api_development_queue
+    migrations_paths: db/queue_migrate
 
 test:
   <<: *default

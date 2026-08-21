@@ -27,6 +27,9 @@ RSpec.describe 'Api::V1::Stats', type: :request do
                                    reported_by: create(:user, :lead_pastor, ministry: ministry_b),
                                    adults: 999, youth: 0, children: 0, submitted_at: 1.month.ago)
       end
+      # This endpoint reads AttendanceTotalsRollup, and the triggers only wrote to
+      # the change log. In production Grain::DrainJob does this every minute.
+      Grain::Worker.drain
     end
 
     it 'superadmin sees totals across all ministries' do
@@ -92,6 +95,7 @@ RSpec.describe 'Api::V1::Stats', type: :request do
                        reported_by: create(:user, :lead_pastor, ministry: ministry_b),
                        amount: 999, submitted_at: Time.current)
       end
+      Grain::Worker.drain
     end
 
     it 'superadmin sees breakdown across all ministries' do

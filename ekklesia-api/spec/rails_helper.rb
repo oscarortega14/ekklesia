@@ -33,6 +33,12 @@ begin
 rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
+
+# maintain_test_schema! loads db/schema.rb, which cannot represent functions or
+# triggers: it creates the tables and drops everything that keeps Grain's rollups
+# correct, silently. Without this the suite would pass while every rollup sat
+# frozen at whatever the last backfill left behind.
+Grain::Installer.install!
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [

@@ -63,6 +63,12 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
+  # Solid Queue, in the queue database. Also what runs Grain::DrainJob on the
+  # schedule in config/recurring.yml: without it the rollups would sit frozen at
+  # whatever the last backfill left, and nothing would say so.
+  config.active_job.queue_adapter = :solid_queue
+  config.solid_queue.connects_to = { database: { writing: :queue } }
+
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
